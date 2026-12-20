@@ -1,30 +1,40 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TV+OS</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fafbf9;color:#19283a;font:15px system-ui;display:flex;height:100dvh}aside{width:264px;background:#eef1ef;padding:26px 18px;overflow:auto}b{font-size:23px;letter-spacing:-1px}strong{color:#176960}button,label{background:transparent;border:0;border-radius:12px;color:inherit;padding:11px;cursor:pointer;font:inherit;font-size:14px;text-align:left}button:hover,label:hover{background:#dae7e2}.dark{background:#123f40;color:white}.dark:hover{background:#176960}aside>.dark{display:block;margin:32px 0;width:100%}small{color:#64736f;font-size:12px}aside section{margin:10px 0 30px}aside div{display:flex}aside div button:first-child{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}main{flex:1;min-width:0;display:flex;flex-direction:column}header{display:flex;align-items:center;justify-content:space-between;padding:16px 24px}article{flex:1;overflow:auto;padding:12px 6%}#intro{text-align:center;margin:12vh auto 20px}#orb{margin:auto;width:77px;height:77px;background:repeating-radial-gradient(ellipse at 30% 20%,transparent 0 3px,#fff6 4px 5px),linear-gradient(135deg,#befcec,#167f7d,#082042);border-radius:50%;box-shadow:0 9px 35px #117c7630}h1{font-size:clamp(25px,4vw,40px);font-weight:550;letter-spacing:-1.4px}p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:20px auto;max-width:730px}.user{background:#e4efec;padding:14px 20px;border-radius:18px;width:fit-content;margin-right:0}footer{width:min(92%,750px);margin:0 auto 26px}form{border:1px solid #d6dedb;background:white;border-radius:22px;padding:14px;box-shadow:0 8px 26px #12222209}textarea{border:none;resize:none;width:100%;font:16px system-ui;padding:8px;outline:none}form div{display:flex;align-items:center;justify-content:space-between}#status{display:block;text-align:center;margin-top:9px}#menu{display:none}@media(max-width:720px){aside{display:none;position:absolute;inset:60px auto 0 0;z-index:2}aside.open,#menu{display:block}header{padding:10px}#intro{margin:7vh auto}label{font-size:12px}}
+body{background:radial-gradient(ellipse at 55% 32%,#e5edff,transparent 51%),#f8faff;color:#102144}aside{background:#101c36;color:white;padding:28px 20px}aside small{color:#b8c6de}aside button:hover{background:#26385d}aside strong{color:#6ca4ff}.dark,.dark:hover{background:#245bd9}header{gap:8px}select,#memory{background:white;border:1px solid #dbe2ef;padding:10px;border-radius:12px;color:#163567;font:inherit;font-size:13px}#orb{filter:hue-rotate(47deg);width:94px;height:94px}#intro button{border:1px solid #dce3f2;background:#ffffffba;margin:4px}#intro button:hover{border-color:#245bd9}.user{background:#e1eaff}dialog{border:none;border-radius:20px;color:inherit;width:min(450px,94%);padding:24px}dialog::backdrop{background:#0b183777}dialog textarea{border:1px solid #dbe2ef;border-radius:10px;margin:15px 0}dialog label{display:block}#model{margin-left:auto}#historyList:empty:after{content:"Aucune conversation";color:#90a1c4;font-size:13px}#go:disabled{opacity:.5}@media(max-width:720px){#model{display:none}header{justify-content:space-between}#intro button{font-size:13px;padding:8px}#orb{width:68px;height:68px}aside{z-index:5}footer{margin-bottom:12px}#intro{margin:4vh auto}}
 </style>
 <aside><b>TV<strong>+</strong>OS</b><button class="dark" id="fresh">＋ Nouvelle conversation</button><small>Conversations</small><section id="historyList"></section><small>Documents de la session</small><section id="files"></section><button id="add">＋ Importer un texte</button><input hidden type=file id="file" accept=".txt,.md"></aside>
-<main><header><button id="menu">☰</button><strong>● TV+OS Core</strong><small id="model"></small></header><article id="thread"></article><footer><form><textarea required maxlength="3500" placeholder="Écris ta demande…" aria-label="Message"></textarea><div><label><input type=checkbox id="search"> Recherche par mots</label><button class="dark" id="go">Envoyer ↑</button></div></form><small id="status">Historique enregistré dans ce navigateur · Documents temporaires</small></footer></main>
-<script>
-const $=s=>document.querySelector(s),el=t=>document.createElement(t),q=$('textarea'),thread=$('article'),statusLine=$('#status')
+<main><header><button id="menu">☰</button><select id="size" aria-label="Modèle"><option value="0.5">Qwen 0,5B · Léger</option><option value="1.5">Qwen 1,5B · Avancé</option></select><small id="model"></small><button id="memory">Mémoire</button></header><article id="thread"></article><footer><form><textarea required maxlength="3500" placeholder="Écris ta demande…" aria-label="Message"></textarea><div><label><input type=checkbox id="search"> Recherche par mots</label><button class="dark" id="go">Envoyer ↑</button></div></form><small id="status">Historique enregistré dans ce navigateur · Documents temporaires</small></footer></main>
+<dialog><b>Ma mémoire</b><p>Ajoute les préférences et les faits que TV+OS doit utiliser dans toutes tes conversations sur ce navigateur.</p><textarea id="notes" rows="6" maxlength="1200" placeholder="Ex. Je travaille à Libreville. Privilégie les titres courts."></textarea><label><input type="checkbox" id="active"> Utiliser ces notes dans les réponses</label><button id="clear">Effacer</button><button id="close">Annuler</button><button class="dark" id="save">Enregistrer</button></dialog><script>
+const $=s=>document.querySelector(s),el=t=>document.createElement(t),q=$('form textarea'),thread=$('article'),statusLine=$('#status')
 let current=null,busy=false
 let chats=JSON.parse(localStorage.getItem('tvos-v2')||'[]'),docs=[],engine
+const size=$('#size'),panel=$('dialog'),notes=$('#notes'),active=$('#active')
+let mem=JSON.parse(localStorage.getItem('tv-memory')||'{"text":"","on":true}')
+function mark(){$('#memory').textContent=mem.text&&mem.on?'Mémoire ✓':'Mémoire'}
+mark()
+$('#memory').onclick=()=>{notes.value=mem.text;active.checked=mem.on;panel.showModal()}
+$('#close').onclick=()=>panel.close()
+$('#save').onclick=()=>{const v={text:notes.value.trim(),on:active.checked};localStorage.setItem('tv-memory',JSON.stringify(v));mem=v;mark();panel.close()}
+$('#clear').onclick=()=>{if(confirm('Effacer les notes enregistrées ?')){notes.value='';$('#save').click()}}
+size.onchange=async()=>{const old=engine;engine=null;sync();if(old)await old.dispose()}
 async function generate(messages){
  if(!engine){
- if(!confirm('Télécharger Qwen 0,5B si nécessaire ? Plusieurs centaines de Mo. Wi-Fi conseillé. Les conversations restent dans ce navigateur.'))throw Error('Téléchargement annulé.')
+ if(!confirm('Charger Qwen '+size.value+'B ? '+(size.value==='1.5'?'Prévoir plus de 1 Go et un ordinateur avec suffisamment de mémoire.':'Plusieurs centaines de Mo.')+' Wi-Fi conseillé.'))throw Error('Téléchargement annulé.')
  try{
  statusLine.textContent='Chargement du moteur…'
  const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2')
  env.allowLocalModels=false
- engine=await pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',{dtype:'q4',device:'wasm',progress_callback:e=>{if(e.status==='progress')statusLine.textContent='Chargement · '+Math.round(e.progress)+' %'}})
+ engine=await pipeline('text-generation','onnx-community/Qwen2.5-'+size.value+'B-Instruct',{dtype:'q4',device:'wasm',progress_callback:e=>{if(e.status==='progress')statusLine.textContent='Chargement · '+Math.round(e.progress)+' %'}})
  }catch{throw Error('Chargement impossible. Vérifie la connexion et la mémoire disponible.')}
  }
  statusLine.textContent='Génération sur cet appareil…'
- let out=await engine([{role:'system',content:'Réponds en français de façon concise.'},...messages.slice(-3)],{max_new_tokens:180,do_sample:false})
+ let out=await engine([{role:'system',content:'Réponds en français de façon concise.'+(mem.on&&mem.text?' Contexte fourni par l’utilisateur : '+mem.text:'')},...messages.slice(-5)],{max_new_tokens:size.value==='1.5'?420:220,do_sample:false})
  return out[0].generated_text.at(-1).content
 }
 function save(list){localStorage.setItem('tvos-v2',JSON.stringify(list));chats=list}
 async function api(path,a){
- if(path==='/state')return {model:engine?'Qwen 0,5B · actif':'Qwen 0,5B · à la demande',chats,docs:docs.map(d=>d.slice(0,2))}
+ if(path==='/state')return {model:engine?'Modèle chargé':'Calcul sur cet appareil',chats,docs:docs.map(d=>d.slice(0,2))}
  if(path==='/docs')return docs.push([Date.now(),a.name,a.body])
  if(path==='/remove')return docs=docs.filter(d=>d[0]!==a.id)
  if(path==='/forget')return save(chats.filter(d=>d.id!==a.id))
@@ -46,7 +56,7 @@ async function sync(){let a=await api('/state');$('#model').textContent=a.model;
 $('#menu').onclick=()=>$('aside').classList.toggle('open');$('#fresh').onclick=()=>{draw(null);q.value=''};$('#add').onclick=()=>$('#file').click()
 $('#file').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>150000||!/[.](txt|md)$/i.test(f.name))return alert('Fichier TXT ou MD de 150 ko maximum');await api('/docs',{name:f.name,body:await f.text()});e.target.value='';$('#search').checked=true;sync()}
 q.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('form').requestSubmit()}}
-$('form').onsubmit=async e=>{e.preventDefault();if(busy||!q.value.trim())return;let old=current,m=[...(old?.m||[]),{role:'user',content:q.value}];draw({m});busy=true;$('#go').disabled=true;statusLine.textContent='Génération locale en cours…'
-try{let a=await api('/v1/chat/completions',{messages:m,id:old?.id,search:$('#search').checked,save:true});busy=false;draw({id:a.id,m:[...m,a.choices[0].message]});q.value='';statusLine.textContent=a.sources.length?'Documents consultés — '+a.sources.join(', '):'Traitement local';sync()}catch(err){busy=false;draw(old);statusLine.textContent=err.message}finally{$('#go').disabled=false}}
+$('form').onsubmit=async e=>{e.preventDefault();if(busy||!q.value.trim())return;let old=current,m=[...(old?.m||[]),{role:'user',content:q.value}];draw({m});busy=true;size.disabled=true;$('#go').disabled=true;statusLine.textContent='Génération locale en cours…'
+try{let a=await api('/v1/chat/completions',{messages:m,id:old?.id,search:$('#search').checked,save:true});busy=false;draw({id:a.id,m:[...m,a.choices[0].message]});q.value='';statusLine.textContent=a.sources.length?'Documents consultés — '+a.sources.join(', '):'Traitement local';sync()}catch(err){busy=false;draw(old);statusLine.textContent=err.message}finally{size.disabled=false;$('#go').disabled=false}}
 draw(null);sync()
 </script></html>
