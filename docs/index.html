@@ -54,13 +54,22 @@ $('#close').onclick=()=>panel.close()
 $('#save').onclick=async()=>{const v={text:notes.value.trim(),on:active.checked};if(user)await record('memory',1,v);else localStorage.setItem('tv-memory',JSON.stringify(v));mem=v;mark();panel.close()}
 $('#clear').onclick=()=>{if(confirm('Effacer les notes enregistrées ?')){notes.value='';$('#save').click()}}
 size.onchange=async()=>{const old=engine;engine=null;sync();if(old)await old.dispose()}
+function arithmetic(input){
+ const match=input.trim().match(/^(?:(?:combien (?:font|fait|vaut)|calcule|calculer)\s+)?(-?\d{1,8}(?:[.,]\d{1,6})?)\s*([+*/×÷−-])\s*(-?\d{1,8}(?:[.,]\d{1,6})?)\s*(?:[?=.!]\s*(?:réponds par un chiffre\.?)?)?$/i)
+ if(!match)return null
+ let [,x,op,y]=match,a=Number(x.replace(',','.')),b=Number(y.replace(',','.'))
+ if('/÷'.includes(op)&&b===0)return 'Division par zéro impossible.'
+ let n=op==='+'?a+b:'-−'.includes(op)?a-b:'*×'.includes(op)?a*b:a/b
+ if(Math.abs(n)>Number.MAX_SAFE_INTEGER)return 'Résultat hors de la plage de précision du calculateur.'
+ return Number(n.toPrecision(15)).toLocaleString('fr-FR',{maximumSignificantDigits:15,useGrouping:false})
+}
 async function generate(messages,context=''){
  if(!engine){
  if(!confirm('Charger Qwen '+size.value+'B ? '+(size.value==='1.5'?'Prévoir plus de 1 Go et un ordinateur avec suffisamment de mémoire.':'Plusieurs centaines de Mo.')+' Wi-Fi conseillé.'))throw Error('Téléchargement annulé.')
  try{
  statusLine.textContent='Chargement du moteur…'
  const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2')
- env.allowLocalModels=false
+ env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1
  engine=await pipeline('text-generation','onnx-community/Qwen2.5-'+size.value+'B-Instruct',{dtype:'q4',device:'wasm',progress_callback:e=>{if(e.status==='progress')statusLine.textContent='Chargement · '+(Number.isFinite(e.progress)?Math.round(e.progress):0)+' %'}})
  }catch(err){console.warn(err.message);throw Error('Chargement impossible. Vérifie la connexion et la mémoire disponible.')}
  }
@@ -97,7 +106,7 @@ async function api(path,a){
  const context=refs.map((x,i)=>'['+(i+1)+'] '+x.name+' — '+x.text).join('\n\n')
  if(source&&!refs.length)content='Aucun extrait trouvé. Précise les mots recherchés ou change de source.'
  else if(source&&a.search)content=context
- else content=await generate(a.messages,context)
+ else content=(!source?arithmetic(term):null)??await generate(a.messages,context)
  let msg={role:'assistant',content,refs}
  await record('chat',id,{id,m:[...a.messages,msg]});save([{id,m:[...a.messages,msg]},...chats.filter(c=>c.id!==id)])
  return {id,choices:[{message:msg}],sources}
@@ -117,4 +126,5 @@ $('form').onsubmit=async e=>{e.preventDefault();if(busy||!q.value.trim())return;
 try{let a=await api('/v1/chat/completions',{messages:m,id:old?.id,search:$('#search').checked,save:true});busy=false;draw({id:a.id,m:[...m,a.choices[0].message]});q.value='';statusLine.textContent=$('#source').selectedIndex===2?'Demandes envoyées à Wikipédia':a.sources.length?'Documents consultés — '+a.sources.join(', '):user?'Enregistré dans le compte':'Traitement local';sync()}catch(err){busy=false;draw(old);statusLine.textContent=err.message}finally{q.readOnly=false;document.querySelectorAll("nav select,#search,#fresh,#library,#add").forEach(x=>x.disabled=false);size.disabled=false;$('#go').disabled=false}}
 draw(null);sync();if(sessionStorage.getItem('sb-eygxwssajyhbnusouwfk-auth-token')){$('main').inert=$('aside').inert=true;connect().catch(()=>statusLine.textContent='Synchronisation indisponible · mode local').finally(()=>{$('main').inert=$('aside').inert=false})}
 </script></html>
+
 
