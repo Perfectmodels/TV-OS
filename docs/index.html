@@ -77,9 +77,38 @@ form:focus-within{border-color:#44cede;box-shadow:0 0 32px #22d3ee14}textarea{co
 @media(max-width:760px){aside{display:none;top:60px;width:min(85vw,290px)}aside.open{display:flex;animation:in .25s;box-shadow:18px 0 60px #0009}#menu{display:block;padding:5px}header{padding:11px 12px;gap:4px}header select,#memory{padding:9px 6px;font-size:12px}#model{display:none}#intro button{padding:10px 12px;font-size:12px}#intro svg{width:14px;margin-right:5px}canvas{height:min(32dvh,310px)}h1{letter-spacing:-1px;margin-bottom:13px}form{padding:10px}form div{flex-wrap:wrap;gap:4px}nav{gap:4px}nav select,nav button{font-size:11px;padding:8px 3px}#library{font-size:0;padding:8px}#library svg{margin:0}#go{padding:9px}form label{order:3;width:100%;font-size:12px;padding:4px}footer{margin-bottom:9px;width:95%}#status{margin-top:8px}article{padding:4px 2%}#intro{padding-bottom:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}body.still *{animation:none!important;transition:none!important}
 </style>
-<style>form textarea{background:transparent}aside #account{background:#0c1a29}#intro h1{margin-top:12px}#motion[aria-pressed=true]{color:#999}#motion[aria-pressed=true] svg{color:#a0b5c2}body:has(#go:disabled) #status:before{content:"";display:inline-block;width:33px;height:12px;margin-right:8px;vertical-align:middle;background:repeating-linear-gradient(90deg,var(--ice) 0 2px,transparent 2px 5px);animation:scan .72s infinite alternate} @keyframes scan{from{clip-path:polygon(0 40%,30% 5%,60% 42%,100% 15%,100% 85%,60% 58%,30% 95%,0 60%)}to{clip-path:polygon(0 10%,30% 42%,60% 0%,100% 42%,100% 58%,60% 100%,30% 58%,0 90%)}}@media(max-width:370px){header select{max-width:125px}nav{gap:2px}nav select{max-width:99px}}</style><aside><b>TV<strong>+</strong>OS</b><button class="dark" id="fresh"><svg   class="lucide lucide-square-pen"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />   <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /> </svg>Nouvelle conversation</button><button id="account"><svg   class="lucide lucide-circle-user-round"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M17.925 20.056a6 6 0 0 0-11.851.001" />   <circle cx="12" cy="11" r="4" />   <circle cx="12" cy="12" r="10" /> </svg>Se connecter</button><small style="display:block;margin-top:18px">Conversations</small><input id="filter" type="search" placeholder="Rechercher une conversation"><section id="historyList"></section><small>Documents de la session</small><section id="files"></section><button id="add"><svg   class="lucide lucide-file-up"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />   <path d="M14 2v5a1 1 0 0 0 1 1h5" />   <path d="M12 12v6" />   <path d="m15 15-3-3-3 3" /> </svg>Importer un texte</button><input hidden type=file id="file" accept=".txt,.md"></aside>
-<main><header><button id="menu" aria-label="Menu"><svg   class="lucide lucide-panel-left"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <rect width="18" height="18" x="3" y="3" rx="2" />   <path d="M9 3v18" /> </svg></button><select id="size" aria-label="Modèle"><option value="0.5">Qwen 0,5B · Léger</option><option value="1.5">Qwen 1,5B · Avancé</option></select><small id="model"></small><button id="memory">Mémoire</button><button id="motion"><svg   class="lucide lucide-activity"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /> </svg></button></header><article id="thread"></article><footer><form><textarea required maxlength="3500" placeholder="Écris ta demande…" aria-label="Message"></textarea><div><nav><select id="mode" aria-label="Réponse"><option>Direct</option><option>Approfondi</option></select><select id="source" aria-label="Source"><option>Sans source</option><option>Documents</option><option>Wikipédia FR</option></select><button id="library" aria-label="Mes fichiers"><svg   class="lucide lucide-folder-open"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /> </svg>Mes fichiers</button></nav><label><input type=checkbox id="search"> Extraits seuls</label><button class="dark" id="go" aria-label="Envoyer"><svg   class="lucide lucide-arrow-up"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="m5 12 7-7 7 7" />   <path d="M12 19V5" /> </svg></button></div></form><small id="status">Historique enregistré dans ce navigateur · Documents temporaires</small></footer></main>
-<dialog><b>Ma mémoire</b><p>Ajoute les préférences et les faits que TV+OS doit utiliser dans toutes tes conversations sur ce navigateur.</p><textarea id="notes" rows="6" maxlength="1200" placeholder="Ex. Je travaille à Libreville. Privilégie les titres courts."></textarea><label><input type="checkbox" id="active"> Utiliser ces notes dans les réponses</label><button id="clear">Effacer</button><button id="close">Annuler</button><button class="dark" id="save">Enregistrer</button></dialog><dialog id="auth"><b>Compte TV+OS</b><p>Utilise ton compte Supabase TvPlus existant. Synchronise tes nouvelles conversations, tes documents et ta mémoire entre tes appareils. Les données du mode local restent séparées.</p><input type=email placeholder="Adresse e-mail" id="email"><input type=password placeholder="Mot de passe" id="pwd"><p id="feedback"></p><button id="login" class="dark">Connexion</button><button hidden id="register">Créer un compte</button><button id="dismiss">Fermer</button></dialog><style>#auth input{width:100%;padding:12px;margin:6px 0;border:1px solid #ccd5ee;border-radius:9px;font-size:16px}#account{background:#273b61;width:100%;overflow-wrap:anywhere}</style><script>
+<style>form textarea{background:transparent}aside #account{background:#0c1a29}#intro h1{margin-top:12px}#motion[aria-pressed=true]{color:#999}#motion[aria-pressed=true] svg{color:#a0b5c2}body:has(#go:disabled) #status:before{content:"";display:inline-block;width:33px;height:12px;margin-right:8px;vertical-align:middle;background:repeating-linear-gradient(90deg,var(--ice) 0 2px,transparent 2px 5px);animation:scan .72s infinite alternate} @keyframes scan{from{clip-path:polygon(0 40%,30% 5%,60% 42%,100% 15%,100% 85%,60% 58%,30% 95%,0 60%)}to{clip-path:polygon(0 10%,30% 42%,60% 0%,100% 42%,100% 58%,60% 100%,30% 58%,0 90%)}}@media(max-width:370px){header select{max-width:125px}nav{gap:2px}nav select{max-width:99px}}</style><aside><b>TV<strong>+</strong>OS</b><button class="dark" id="fresh"><svg   class="lucide lucide-square-pen"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />   <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /> </svg>Nouvelle conversation</button><button id="account"><svg   class="lucide lucide-circle-user-round"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M17.925 20.056a6 6 0 0 0-11.851.001" />   <circle cx="12" cy="11" r="4" />   <circle cx="12" cy="12" r="10" /> </svg>Se connecter</button><small style="display:block;margin-top:18px">Conversations</small><input id="filter" type="search" placeholder="Rechercher une conversation"><section id="historyList"></section><small>Documents de la session</small><section id="files"></section><button id="add"><svg   class="lucide lucide-file-up"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />   <path d="M14 2v5a1 1 0 0 0 1 1h5" />   <path d="M12 12v6" />   <path d="m15 15-3-3-3 3" /> </svg>Importer un texte</button><input hidden multiple type=file id="file" accept=".txt,.md"></aside>
+<main><header><button id="menu" aria-label="Menu"><svg   class="lucide lucide-panel-left"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <rect width="18" height="18" x="3" y="3" rx="2" />   <path d="M9 3v18" /> </svg></button><select id="size" aria-label="Modèle"><option value="0.5">Qwen 0,5B · Léger</option><option value="1.5">Qwen 1,5B · Avancé</option></select><small id="model"></small><button id="memory">Mémoire</button><button id="motion"><svg   class="lucide lucide-activity"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /> </svg></button></header><article id="thread"></article><footer><div id="tools"><button id="analyse">Croiser les sources</button><button id="rundown">Conducteur</button></div><form><textarea required maxlength="3500" placeholder="Écris ta demande…" aria-label="Message"></textarea><div><nav><select id="mode" aria-label="Réponse"><option>Direct</option><option>Approfondi</option></select><select id="source" aria-label="Source"><option>Sans source</option><option>Documents</option><option>Wikipédia FR</option></select><button id="library" aria-label="Mes fichiers"><svg   class="lucide lucide-folder-open"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /> </svg>Mes fichiers</button></nav><label><input type=checkbox id="search"> Extraits seuls</label><button class="dark" id="go" aria-label="Envoyer"><svg   class="lucide lucide-arrow-up"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="m5 12 7-7 7 7" />   <path d="M12 19V5" /> </svg></button></div></form><small id="status">Historique enregistré dans ce navigateur · Documents temporaires</small></footer></main>
+<dialog><b>Ma mémoire</b><p>Ajoute les préférences et les faits que TV+OS doit utiliser dans toutes tes conversations sur ce navigateur.</p><textarea id="notes" rows="6" maxlength="1200" placeholder="Ex. Je travaille à Libreville. Privilégie les titres courts."></textarea><label><input type="checkbox" id="active"> Utiliser ces notes dans les réponses</label><button id="clear">Effacer</button><button id="close">Annuler</button><button class="dark" id="save">Enregistrer</button></dialog><dialog id="auth"><b>Compte TV+OS</b><p>Utilise ton compte Supabase TvPlus existant. Synchronise tes nouvelles conversations, tes documents et ta mémoire entre tes appareils. Les données du mode local restent séparées.</p><input type=email placeholder="Adresse e-mail" id="email"><input type=password placeholder="Mot de passe" id="pwd"><p id="feedback"></p><button id="login" class="dark">Connexion</button><button hidden id="register">Créer un compte</button><button id="dismiss">Fermer</button></dialog><style>#auth input{width:100%;padding:12px;margin:6px 0;border:1px solid #ccd5ee;border-radius:9px;font-size:16px}#account{background:#273b61;width:100%;overflow-wrap:anywhere}</style><style>
+#lab{width:min(930px,96vw);max-height:92dvh;background:#071321;border-radius:20px;padding:20px;overflow:auto}
+#lab header{padding:0 0 12px;flex-wrap:wrap}#lab h2{font-size:19px;margin:6px 0}
+#lab input,#lab textarea{background:#091c2c;color:white;border:1px solid #29425b;border-radius:9px;padding:11px;min-width:0;font:inherit}
+#lab input:focus,#lab textarea:focus{outline:1px solid var(--ice)}#lab input[type=checkbox]{accent-color:var(--ice)}
+#lab section{padding:14px;background:#0c1b2b;border-radius:12px;margin:10px 0;overflow-wrap:anywhere}
+#lab button{border:1px solid #31516a;padding:9px;margin:2px}
+#lab [aria-selected=true],#launch{color:var(--ice);background:#0d2b39}
+#lab .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+#lab .grow{flex:1 1 145px}#lab .cue{border-bottom:1px solid #1d3447;padding:8px 0}
+#lab output{color:var(--ice);font:15px monospace}#lab .alert{color:#ffc67c}#lab mark{background:#184657;color:#affaff;border-radius:3px}#lab label{padding:4px}
+#lab .muted{color:#99b5c8;line-height:1.6}#lab p{margin:8px 0}#lab small{display:block;margin:6px 0}
+#tools{display:flex;justify-content:center;gap:9px;margin:0 auto 10px}
+#tools button{color:#8ee9fc;border:1px solid #1a485b;background:#091c29;padding:8px 13px;font-size:13px}
+@media(max-width:600px){#lab{padding:12px}#lab input{font-size:16px}#tools button{font-size:12px}canvas{height:26dvh}}
+</style>
+<dialog id="lab"><header><h2>Atelier TV+OS</h2><button id="quit">Fermer ×</button></header>
+<div class="row"><button id="compare">Croiser les sources</button><button id="plan">Conducteur</button></div>
+<div id="compareBox">
+<div class="row"><input id="topic" class="grow" placeholder="Filtrer les passages par sujet"><button id="importDocs">Importer TXT / MD</button></div>
+<details id="pasteBox"><summary>Ajouter une source par copier-coller</summary><input id="origin" placeholder="Nom et date de la source"><textarea rows="4" maxlength="150000" id="material" placeholder="Colle le texte ici"></textarea><button id="storeDoc">Ajouter au dossier</button></details>
+<div id="choices"></div><button class="dark" id="launch">Comparer les passages</button>
+<div id="results" aria-live="polite"></div></div>
+<div id="planBox" hidden>
+<div class="row"><input id="edition" class="grow" aria-label="Émission" placeholder="Nom de l’émission"><label>Début <input type="time" id="start"></label><label>Durée (min) <input type="number" id="length" min="1" max="1440" style="width:84px"></label></div>
+<section><output id="balance"></output><small>Durées des séquences en minutes et secondes. Enregistrement sur cet appareil.</small></section>
+<div id="cues"></div>
+<button id="plus">＋ Séquence</button><button id="split">Répartir le temps libre</button><button id="download">Exporter le conducteur</button>
+<small id="notice" role="status"></small></div></dialog>
+<script>
 const $=s=>document.querySelector(s),el=t=>document.createElement(t),q=$('form textarea'),thread=$('article'),statusLine=$('#status')
 let client,user
 async function record(kind,id,payload){
@@ -158,7 +187,7 @@ async function generate(messages,context=''){
 function save(list){if(!user)localStorage.setItem('tvos-v2',JSON.stringify(list));chats=list}
 async function api(path,a){
  if(path==='/state')return {model:engine?'Modèle chargé':'Calcul sur cet appareil',chats,docs:docs.map(d=>d.slice(0,2))}
- if(path==='/docs'){let d=[Date.now(),a.name,a.body];await record('doc',d[0],d);return docs.push(d)}
+ if(path==='/docs'){let d=[Math.max(Date.now(),(docs.at(-1)?.[0]||0)+1),a.name,a.body];await record('doc',d[0],d);return docs.push(d)}
  if(path==='/remove'){await record('doc',a.id);return docs=docs.filter(d=>d[0]!==a.id)}
  if(path==='/forget'){await record('chat',a.id);return save(chats.filter(d=>d.id!==a.id))}
  let id=a.id||Date.now(),sources=[],content
@@ -193,7 +222,7 @@ $('#source').onchange=sourceChanged;sourceChanged()
 $('#library').onclick=()=>{if(!docs.length)$('#file').click();else{$('aside').classList.add('open');$('#files').scrollIntoView()}}
 $('#filter').oninput=e=>{Array.from($('#historyList').children).forEach((d,i)=>d.style.display=chats[i].m.some(m=>m.content.toLowerCase().includes(e.target.value.toLowerCase()))?'flex':'none')}
 $('#menu').onclick=()=>$('aside').classList.toggle('open');$('#fresh').onclick=()=>{$('#source').selectedIndex=0;sourceChanged();draw(null);q.value=''};$('#add').onclick=()=>$('#file').click()
-$('#file').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>150000||!/[.](txt|md)$/i.test(f.name))return alert('Fichier TXT ou MD de 150 ko maximum');await api('/docs',{name:f.name,body:await f.text()});e.target.value='';$('#source').selectedIndex=1;sourceChanged();$('#search').checked=true;sync()}
+$('#file').onchange=async e=>{for(let f of Array.from(e.target.files)){if(!f)return;if(f.size>150000||!/[.](txt|md)$/i.test(f.name))return alert('Fichier TXT ou MD de 150 ko maximum');await api('/docs',{name:f.name,body:await f.text()});if(lab.open)selected.add(docs.at(-1)[0])}if(lab.open){choices();$('#results').replaceChildren()}e.target.value='';$('#source').selectedIndex=1;sourceChanged();$('#search').checked=true;sync()}
 q.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('form').requestSubmit()}}
 $('form').onsubmit=async e=>{e.preventDefault();if(busy||!q.value.trim())return;let old=current,m=[...(old?.m||[]),{role:'user',content:q.value}];draw({m});busy=true;q.readOnly=true;document.querySelectorAll("nav select,#search,#fresh,#library,#add").forEach(x=>x.disabled=true);size.disabled=true;$('#go').disabled=true;statusLine.textContent='Génération locale en cours…'
 try{let a=await api('/v1/chat/completions',{messages:m,id:old?.id,search:$('#search').checked,save:true});busy=false;draw({id:a.id,m:[...m,a.choices[0].message]});q.value='';statusLine.textContent=$('#source').selectedIndex===2?'Demandes envoyées à Wikipédia':a.sources.length?'Documents consultés — '+a.sources.join(', '):user?'Enregistré dans le compte':'Traitement local';sync()}catch(err){busy=false;draw(old);statusLine.textContent=err.message}finally{q.readOnly=false;document.querySelectorAll("nav select,#search,#fresh,#library,#add").forEach(x=>x.disabled=false);size.disabled=false;$('#go').disabled=false}}
@@ -240,7 +269,98 @@ window.addEventListener('resize',()=>{if($('#core'))delete $('#core').dataset.do
  glow(0,0,r*.43,'#1ad7ef88');glow(0,0,r*.18,'#43fcff');glow(0,0,r*.09,'#ffffff');glow(r*.7*Math.cos(t),r*.68*Math.sin(t),r*.29,'#008aff94')
 }
 requestAnimationFrame(frame)
+const lab=$('#lab'),node=(tag,txt)=>{let n=el(tag);n.textContent=txt;return n}
+const planKey=()=> 'tvos-plan-'+(user?.id||'local')
+let schedule,selected=new Set(),scope
+const fmt=n=>String(n).padStart(2,'0'),dur=n=>fmt(Math.floor(n/60))+':'+fmt(n%60)
+function persist(){localStorage.setItem(planKey(),JSON.stringify(schedule))}
+function openLab(plan){
+ if(!lab.open){scope=planKey();schedule=JSON.parse(localStorage.getItem(scope)||'null')||{name:'',start:'12:00',length:30,rows:[]};selected=new Set(docs.map(d=>d[0]));$('#results').replaceChildren();lab.showModal()}
+ $('#planBox').hidden=!plan;$('#compareBox').hidden=plan;$('#plan').setAttribute('aria-selected',plan);$('#compare').setAttribute('aria-selected',!plan)
+ if(plan){$('#edition').value=schedule.name;$('#start').value=schedule.start;$('#length').value=schedule.length;renderPlan()}else choices()
+}
+$('#quit').onclick=()=>lab.close()
+$('#compare').onclick=$('#analyse').onclick=()=>openLab(false)
+$('#plan').onclick=$('#rundown').onclick=()=>openLab(true)
+$('#importDocs').onclick=()=>$('#file').click()
+function choices(){
+ const box=$('#choices');box.replaceChildren()
+ if(!docs.length){box.append(node('p','Ajoute au moins deux textes pour repérer les écarts. Tu peux aussi extraire les chiffres d’un seul texte.'));$('#pasteBox').open=true}
+ docs.forEach(([id,name])=>{let l=node('label',name),c=el('input');c.type='checkbox';c.checked=selected.has(id);c.onchange=()=>{c.checked?selected.add(id):selected.delete(id);$('#results').replaceChildren()};l.prepend(c);l.style.display='block';box.append(l)})
+}
+$('#storeDoc').onclick=async()=>{
+ let name=$('#origin').value.trim(),body=$('#material').value.trim()
+ if(!name||!body)return alert('Indique le nom et le texte de la source.')
+ await api('/docs',{name,body});selected.add(docs.at(-1)[0]);$('#material').value='';$('#origin').value='';$('#pasteBox').open=false;choices();sync();$('#results').replaceChildren()
+}
+$('#topic').oninput=()=>$('#results').replaceChildren()
+const terms=s=>new Set((s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z]{3,}/g)||[]).filter(x=>!['les','des','une','pour','dans','sur','est','avec','par','que','aux','son','cette','millions','milliards','fcfa','million','milliard'].includes(x)))
+const overlap=(a,b)=>[...a].filter(x=>b.has(x)).length
+function compare(){
+ let target=$('#results'),filter=terms($('#topic').value),hits=[],seen=new Set()
+ target.replaceChildren()
+ for(let [id,name,body] of docs.filter(d=>selected.has(d[0]))){
+ let parts=body.split(/\n+|(?<=[.!?])\s+/)
+ let count=0
+ for(let [index,part] of parts.entries()){
+ let txt=part.trim(),words=terms(txt),score=overlap(filter,words)
+ if(!txt||filter.size&&!score)continue
+ let values=[...txt.matchAll(/\d+(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d+)?\s*(?:(?:milliards?|millions?)\s*(?:de\s*)?)?(?:fcfa|f cfa|%|euros?|personnes|emplois|élèves|habitants|km|usd)/gi)].map(x=>x[0])
+ if(!filter.size&&!values.length)continue
+ hits.push({name,id,txt:txt.slice(0,1400),index,words,values,score});seen.add(id)
+ if(++count>=40)break
+ }}
+ hits.sort((a,b)=>b.score-a.score)
+ const unit=v=>v.toLowerCase().replace(/[\d.,\s]/g,'').replace(/^milli(?:ons?|ards?)(de)?/,'')
+ let pairs=[]
+ for(let [i,x] of hits.entries())for(let y of hits.slice(i+1)){
+ if(pairs.length>=8)break
+ if(x.id!==y.id&&overlap(x.words,y.words)>=2&&x.values.some(v=>y.values.some(w=>unit(w)===unit(v)&&w!==v)))pairs.push([x,y])
+ }
+ target.append(node('p',seen.size+' source(s) avec passages pertinents · '+hits.length+' passages retenus'))
+ if(!hits.length)return target.append(node('p','Essaie un autre mot ou ajoute une source contenant des montants, effectifs ou pourcentages.'))
+ target.append(node('small','Comparaison lexicale, 40 passages maximum par texte. Des chiffres différents peuvent concerner des périodes ou des unités différentes.'))
+ function add(title,note){schedule.rows.push({title,sec:120,note});persist();openLab(true)}
+ function excerpt(x,box){box.append(node('small',x.name+' · extrait '+(x.index+1)));let p=el('p');p.textContent=x.txt;box.append(p);for(let v of x.values.slice(0,8))box.append(node('mark',' '+v+' '))}
+ for(let [x,y] of pairs){
+ let box=el('section'),b=node('button','Ajouter une vérification au conducteur')
+ box.append(node('strong','Chiffres à rapprocher'));excerpt(x,box);excerpt(y,box)
+ b.onclick=()=>add('À vérifier · '+($('#topic').value||x.name),x.name+' — '+x.txt+'\n'+y.name+' — '+y.txt);box.append(b);target.append(box)
+ }
+ let list=el('details');list.open=!pairs.length;list.append(node('summary','Passages par source'))
+ for(let x of hits.slice(0,60)){let box=el('section'),b=node('button','Retenir ce passage');excerpt(x,box);b.onclick=()=>add(x.txt.slice(0,72),x.name+' — '+x.txt);box.append(b);list.append(box)}
+ target.append(list)
+}
+$('#launch').onclick=compare
+function timing(){
+ let [hh,mm]=schedule.start.split(':').map(Number),t=(hh*60+mm)*60,total=0
+ let lines=schedule.rows.map((r,i)=>{let n=t+total,stamp=(n>=86400?'J+'+Math.floor(n/86400)+' ':'')+fmt(Math.floor(n/3600)%24)+':'+dur(n%3600);total+=r.sec;$('#cues').children[i].querySelector('output').textContent=stamp;return stamp+'  '+dur(r.sec)+'  '+r.title+'\n'+r.note})
+ let diff=schedule.length*60-total
+ $('#balance').className=diff<0?'alert':''
+ $('#balance').textContent=dur(total)+' au total · '+(diff===0?'Durée exacte':dur(Math.abs(diff))+(diff<0?' de dépassement':' disponibles'))
+ persist();return lines
+}
+function renderPlan(){
+ let box=$('#cues');box.replaceChildren();$('#notice').textContent=''
+ if(!schedule.rows.length)box.append(node('p','Ajoute une séquence ou retiens un passage depuis les sources.'))
+ schedule.rows.forEach((r,i)=>{
+ let row=el('div');row.className='row cue';let title=el('input'),time=el('input'),note=el('textarea')
+ title.className='grow';title.value=r.title;title.placeholder='Titre de la séquence';title.oninput=()=>{r.title=title.value;persist()}
+ time.value=dur(r.sec);time.style.width='82px';time.setAttribute('aria-label','Durée mm:ss')
+ time.onchange=()=>{if(!/^\d{1,4}:[0-5]\d$/.test(time.value)||time.value==='00:00'){time.value=dur(r.sec);return alert('Utilise le format 02:30 pour deux minutes trente.')}let [m,s]=time.value.split(':').map(Number);r.sec=m*60+s||1;time.value=dur(r.sec);timing()}
+ row.append(el('output'),title,time)
+ for(let [label,j] of [['↑',i-1],['↓',i+1],['×',-1]]){let b=node('button',label);b.disabled=label!=='×'&&(j<0||j>=schedule.rows.length);b.onclick=()=>{if(label==='×'){if(!confirm('Retirer cette séquence ?'))return;schedule.rows.splice(i,1)}else [schedule.rows[i],schedule.rows[j]]=[schedule.rows[j],schedule.rows[i]];renderPlan()};row.append(b)}
+ let d=el('details');d.style.width='100%';d.append(node('summary','Notes et sources'));note.value=r.note;note.rows=4;note.oninput=()=>{r.note=note.value;persist()};d.append(note);row.append(d);box.append(row)
+ });timing()
+}
+$('#edition').oninput=e=>{schedule.name=e.target.value;persist()}
+$('#start').onchange=e=>{schedule.start=e.target.value||'12:00';e.target.value=schedule.start;timing()}
+$('#length').onchange=e=>{schedule.length=Math.min(1440,Math.max(1,Math.floor(+e.target.value)));e.target.value=schedule.length;timing()}
+$('#plus').onclick=()=>{schedule.rows.push({title:'',note:'',sec:60});renderPlan();$('#cues').lastChild.querySelector('input').focus()}
+$('#split').onclick=()=>{let n=schedule.rows.length,left=schedule.length*60-schedule.rows.reduce((v,r)=>v+r.sec,0);if(!n||left<=0)return $('#notice').textContent='Ajoute une séquence et vérifie le temps disponible.';schedule.rows.forEach((r,i)=>r.sec+=Math.floor(left/n)+(i<left%n?1:0));renderPlan()}
+$('#download').onclick=()=>{let a=el('a'),lines=timing();if(!lines.length)return;let url=URL.createObjectURL(new Blob([[schedule.name,$('#balance').textContent,...lines].join('\n\n')],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='Conducteur-TVplusOS.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
 </script></html>
+
 
 
 
